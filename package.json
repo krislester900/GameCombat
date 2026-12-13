@@ -1,0 +1,16 @@
+{
+  "name": "clash",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CLASH - prototype de jeu de combat 2D anime-fighter (vertical slice)",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

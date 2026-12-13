@@ -1,0 +1,145 @@
+[
+  {
+    "file": "astre.jpeg",
+    "w": 520,
+    "h": 652,
+    "colors": [
+      "#7f1307",
+      "#8a6e55",
+      "#641307",
+      "#781005"
+    ]
+  },
+  {
+    "file": "dramane-chaine.jpeg",
+    "w": 334,
+    "h": 720,
+    "colors": [
+      "#accc9a",
+      "#dae4d5",
+      "#a8a799",
+      "#abcc9a"
+    ]
+  },
+  {
+    "file": "le-directeur.jpeg",
+    "w": 520,
+    "h": 690,
+    "colors": [
+      "#f8f7f3",
+      "#645a54",
+      "#f7f7f4",
+      "#f8f9f5"
+    ]
+  },
+  {
+    "file": "leo.jpeg",
+    "w": 520,
+    "h": 520,
+    "colors": [
+      "#d7d7d7",
+      "#524c42",
+      "#a8a79c",
+      "#d4d3d3"
+    ]
+  },
+  {
+    "file": "mai-fumee.jpeg",
+    "w": 348,
+    "h": 720,
+    "colors": [
+      "#bd7b42",
+      "#f7f363",
+      "#d8b24e",
+      "#b5331e"
+    ]
+  },
+  {
+    "file": "nuit.jpeg",
+    "w": 405,
+    "h": 720,
+    "colors": [
+      "#fefefe",
+      "#323539",
+      "#fdfefe",
+      "#ffffff"
+    ]
+  },
+  {
+    "file": "oni.jpeg",
+    "w": 371,
+    "h": 720,
+    "colors": [
+      "#d9ced0",
+      "#130a0c",
+      "#5f585e",
+      "#c3b9bc"
+    ]
+  },
+  {
+    "file": "sans-nom.jpeg",
+    "w": 458,
+    "h": 720,
+    "colors": [
+      "#cecdc9",
+      "#2c2627",
+      "#887a78",
+      "#e0e0dd"
+    ]
+  },
+  {
+    "file": "tao.jpeg",
+    "w": 433,
+    "h": 720,
+    "colors": [
+      "#ffffff",
+      "#8e8983",
+      "#fffff9",
+      "#feffff"
+    ]
+  },
+  {
+    "file": "vil.jpeg",
+    "w": 520,
+    "h": 650,
+    "colors": [
+      "#ffffff",
+      "#9b9098",
+      "#feffff",
+      "#fffffe"
+    ]
+  },
+  {
+    "file": "yao.jpeg",
+    "w": 405,
+    "h": 720,
+    "colors": [
+      "#ffffff",
+      "#75625a",
+      "#fffffe",
+      "#feffff"
+    ]
+  },
+  {
+    "file": "zama.jpeg",
+    "w": 405,
+    "h": 720,
+    "colors": [
+      "#ffffff",
+      "#a1a38d",
+      "#feffff",
+      "#ffffcb"
+    ]
+  },
+  {
+    "file": "zephyr.jpeg",
+    "w": 360,
+    "h": 647,
+    "colors": [
+      "#016ad8",
+      "#a7c6dc",
+      "#584160",
+      "#217fdf"
+    ]
+  }
+]

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#05060c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>CLASH — prototype</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <div id="controls">
+        <div id="stickzone"></div>
+        <div id="stick"><div id="knob"></div></div>
+        <div class="pad">
+          <button class="btn A" data-assist="1">A</button>
+          <button class="btn S" data-btn="S">S</button>
+          <button class="btn L" data-btn="L">L</button>
+          <button class="btn M" data-btn="M">M</button>
+          <button class="btn H" data-btn="H">H</button>
+        </div>
+      </div>
+      <div id="rotate">
+        <div>↻<br />PASSE TON TÉLÉPHONE<br />EN PAYSAGE</div>
+      </div>
+      <div id="start">
+        <div class="logo">CLASH</div>
+        <div class="tag">13 prétendants · 15 arènes · pixel art animé</div>
+        <button id="startBtn">ENTRER DANS L'ARÈNE</button>
+        <div class="hint">Tiens ton téléphone en paysage · joystick à gauche · L M H S à droite</div>
+      </div>
+    </div>
+    <div id="vs" class="hidden">
+      <div class="vs-side l"><img id="vsImg1" alt="" /><div class="vs-name" id="vsName1"></div><div class="vs-tag" id="vsTag1"></div></div>
+      <div class="vs-badge">VS</div>
+      <div class="vs-side r"><img id="vsImg2" alt="" /><div class="vs-name" id="vsName2"></div><div class="vs-tag" id="vsTag2"></div></div>
+    </div>
+    <div id="select">
+      <div class="sel-head">
+        <div class="sel-title">CHOISIS TON PRÉTENDANT</div>
+        <div class="sel-sub" id="selHint">Joueur 1 : touche un personnage</div>
+      </div>
+      <div id="selGrid"></div>
+      <button id="fightBtn">COMBATTRE</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

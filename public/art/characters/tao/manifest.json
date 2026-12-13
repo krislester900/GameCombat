@@ -1,0 +1,15 @@
+{
+ "anims": {
+  "air": 16,
+  "block": 8,
+  "hurt": 12,
+  "idle": 12,
+  "jump": 16,
+  "kick": 24,
+  "punch": 10,
+  "punch2": 12,
+  "punch3": 18,
+  "walk": 16
+ },
+ "charPx": 212
+}

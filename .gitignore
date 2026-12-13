@@ -1,0 +1,8 @@
+.env
+node_modules/
+dist/
+art/free_assets/
+art/video_ref/
+art/video_ref2/
+art/gen/
+art/backup_before_video/

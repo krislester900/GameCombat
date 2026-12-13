@@ -1,0 +1,14 @@
+{
+ "anims": {
+  "block": 10,
+  "hurt": 8,
+  "idle": 10,
+  "ko": 8,
+  "punch": 8,
+  "punch2": 8,
+  "punch3": 8,
+  "walk": 10,
+  "walk_back": 10
+ },
+ "charPx": 212
+}
