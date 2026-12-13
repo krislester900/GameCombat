@@ -1,15 +1,15 @@
 {
  "anims": {
-  "air": 1,
-  "hurt": 1,
-  "idle": 1,
-  "jump": 1,
-  "ko": 6,
-  "punch": 1,
-  "punch2": 1,
-  "punch3": 1,
-  "special": 2,
-  "walk": 3
+  "air": 6,
+  "block": 1,
+  "idle": 5,
+  "jump": 11,
+  "kick": 6,
+  "punch": 6,
+  "punch2": 6,
+  "punch3": 6,
+  "walk": 6,
+  "walk_back": 6
  },
  "charPx": 212
 }

@@ -13,6 +13,7 @@ Recoloration : luminance source préservée, teintes par classification HSV
 """
 import colorsys
 import json
+import re
 import os
 import sys
 
@@ -28,15 +29,15 @@ TARGET_H = 212
 # id -> (template, palette main, mainDark, skin, hair, accent, glow)
 CHARS = {
     "mai":       ("girl",    "#8d7fc7", "#4c4179", "#f0c9a8", "#2c2838", "#1c1a26", "#cfc4ff"),
-    "zephyr":    ("boxer",   "#3fa9ff", "#1663b8", "#ffd8bd", "#274b6e", "#0a2547", "#9fe0ff"),
+    "zephyr":    ("melee",   "#3fa9ff", "#1663b8", "#ffd8bd", "#274b6e", "#0a2547", "#9fe0ff"),
     "dramane":   ("mvadv",   "#c7433c", "#6f1f1a", "#d99a76", "#1f1b18", "#14100e", "#ffb39a"),
     "zama":      ("komato",  "#f2c230", "#a87c0d", "#c98d64", "#2a1c10", "#101b4d", "#ffe89a"),
-    "astre":     ("queen",   "#f5f0e6", "#8c8578", "#f4d7c3", "#26221f", "#7a1020", "#ffffff"),
-    "sans-nom":  ("skeleton","#2e3138", "#14161a", "#f2c9a4", "#15131c", "#b3122e", "#ff8fa3"),
-    "oni":       ("queenK",  "#e8e4da", "#7d7668", "#d9c3a5", "#3a2c22", "#8c1d18", "#ffffff"),
+    "astre":     ("mari",    "#f5f0e6", "#8c8578", "#f4d7c3", "#26221f", "#7a1020", "#ffffff"),
+    "sans-nom":  ("knight",  "#2e3138", "#14161a", "#f2c9a4", "#15131c", "#b3122e", "#ff8fa3"),
+    "oni":       ("angry",   "#e8e4da", "#7d7668", "#d9c3a5", "#3a2c22", "#8c1d18", "#ffffff"),
     "tao":       ("devast",  "#5fb8d8", "#1f6f8f", "#ffdcbc", "#17141f", "#243447", "#ffe3a3"),
     "nuit":      ("mvninja", "#232838", "#0e1119", "#cdb49b", "#0c0d12", "#05060a", "#8f7bff"),
-    "yao":       ("mvadv",   "#d9c29a", "#8f764d", "#e8b08a", "#4a2c1c", "#7a1f24", "#ffe0b3"),
+    "yao":       ("mvfem",   "#d9c29a", "#8f764d", "#e8b08a", "#4a2c1c", "#7a1f24", "#ffe0b3"),
     "directeur": ("mvadv",   "#1b1d24", "#05060a", "#d9a184", "#efe3cf", "#05060a", "#cfd8ff"),
     "leo":       ("boxer",   "#3fae5a", "#1c6b34", "#ffd9b8", "#5a3a20", "#274b2e", "#b9ffd0"),
     "vil":       ("girl",    "#f2f2f5", "#9aa3b8", "#a9744f", "#14100e", "#b3122e", "#ffb45e"),
@@ -63,6 +64,7 @@ PUNK_MAP = {"idle": "idle", "walk": "walk", "punch": "punch", "hurt": "hurt"}
 
 MORE = os.path.join(ROOT, "art/free_assets/more_packs")
 MORE2 = os.path.join(ROOT, "art/free_assets/more_packs2")
+MORE4 = os.path.join(ROOT, "art/free_assets/more_packs4")
 
 
 def _grid(path, cw, ch, spec):
@@ -78,6 +80,60 @@ def _sheet(path, fw):
     im = Image.open(path).convert("RGBA")
     w, h = im.size
     return [im.crop((i * fw, 0, (i + 1) * fw, h)) for i in range(w // fw)]
+
+
+def _sheet_json(folder):
+    pngs = sorted(f for f in os.listdir(folder) if f.endswith("_dir6.png"))
+    png = os.path.join(folder, pngs[0])
+    data = json.load(open(png[:-4] + ".json"))
+    entries = data["frames"].values() if isinstance(data["frames"], dict) else data["frames"]
+    sheet = Image.open(png).convert("RGBA")
+    out = []
+    for e in entries:
+        r = e.get("frame", e)
+        out.append(sheet.crop((r["x"], r["y"], r["x"] + r["w"], r["y"] + r["h"])))
+    return out
+
+
+def _grid_occupied(folder, cw, ch):
+    pngs = sorted(f for f in os.listdir(folder) if f.endswith("_dir6.png"))
+    im = Image.open(os.path.join(folder, pngs[0])).convert("RGBA")
+    w, h = im.size
+    cells = []
+    for r in range(h // ch):
+        for c in range(w // cw):
+            cell = im.crop((c * cw, r * ch, (c + 1) * cw, (r + 1) * ch))
+            if np.asarray(cell.split()[3]).max() > 10:
+                cells.append(cell)
+    return cells
+
+
+def _named_pngs(base, prefix, step):
+    import glob as _glob
+    def num(p):
+        m = re.search(r"_(\d+)\.png$", p)
+        return int(m.group(1)) if m else 0
+    files = sorted(_glob.glob(os.path.join(base, prefix + "*.png")), key=num)
+    out = []
+    for f in files[::step]:
+        im = Image.open(f).convert("RGBA")
+        # nettoyage : ne garder que le plus gros composant alpha (artefacts colorés du pack)
+        try:
+            import cv2
+            arr = np.asarray(im)
+            mask = (arr[:, :, 3] > 20).astype(np.uint8)
+            num_c, lab, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+            if num_c > 2:
+                j = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+                x, y, wb, hb, _area = stats[j]
+                keep = np.zeros_like(mask)
+                keep[lab == j] = 1
+                arr[:, :, 3] = keep * 255
+                im = Image.fromarray(arr, "RGBA").crop((x, y, x + wb, y + hb))
+        except Exception:
+            pass
+        out.append(im)
+    return out
 
 
 def _mv_cells():
@@ -210,6 +266,53 @@ def load_template(name):
             "air": seg(738, 753),
             "block": seg(690, 697),
         }
+    if name in ("mari", "knight"):
+        if name == "mari":
+            base = os.path.join(MORE4, "hormelz-girl-mari/StylOo_Redo")
+            mapping = {
+                "idle": ("iddle_001", 2), "walk": ("anim_walkwHD", 2), "jump": ("jumpHD_001", 3),
+                "punch": ("attackHD_001", 1), "punch2": ("attackdoubleHD_001", 1),
+                "punch3": ("attackbadHD_001", 1), "kick": ("kickhd_001", 1),
+                "block": ("iddleattack_001", 3), "crouch": ("crouchiddle_001", 2),
+            }
+        else:
+            base = os.path.join(MORE4, "hormelz-iron-knight-blue/BlueKnightUnarmed")
+            mapping = {
+                "idle": ("Idle", 2), "walk": ("WalkFoward", 1), "jump": ("Jump", 1),
+                "punch": ("Slash", 1), "punch2": ("BackSlash", 1), "punch3": ("SpinAttack", 1),
+                "kick": ("Kick", 1), "block": ("GuardIdle", 1), "hurt": ("Damaged", 1), "ko": ("Die", 2),
+            }
+        return {canon: _sheet_json(os.path.join(base, folder))[::step] for canon, (folder, step) in mapping.items()}
+    if name == "melee":
+        base = os.path.join(MORE4, "hormelz-melee-character/MeleeCharacter")
+        mapping = {
+            "idle": ("FightIdle", 2), "walk": ("WalkFoward", 2), "walk_back": ("WalkBack", 2),
+            "jump": ("Jump1", 2), "punch": ("LeftJab", 1), "punch2": ("RightHook", 1),
+            "punch3": ("Combo", 2), "kick": ("FrontKick", 2), "hurt": ("HitBody", 1), "ko": ("Die1", 3),
+        }
+        return {canon: _grid_occupied(os.path.join(base, folder), 126, 132)[::step] for canon, (folder, step) in mapping.items()}
+    if name == "angry":
+        base = os.path.join(MORE4, "oga-angry-guy")
+        jp = _named_pngs(base, "jump_punch_", 1)
+        return {
+            "idle": _named_pngs(base, "idle_", 2),
+            "walk": _named_pngs(base, "walk_", 2),
+            "walk_back": _named_pngs(base, "walkback_optional_", 2),
+            "punch": _named_pngs(base, "punch_", 1),
+            "punch2": _named_pngs(base, "punch2_", 1),
+            "punch3": jp,
+            "air": jp,
+            "kick": _named_pngs(base, "kick_", 1),
+            "jump": _named_pngs(base, "jump_", 2),
+            "block": _named_pngs(base, "block_", 1),
+        }
+    if name == "mvfem":
+        path = os.path.join(MORE4, "oga-mv-platformer-female/mvHumanWoman/full/warrior.png")
+        anims = _grid(path, 32, 64, _mv_cells())
+        im = Image.open(path).convert("RGBA")
+        band = im.crop((0, 5 * 64, im.size[0], 6 * 64))
+        anims["ko"] = [band.crop(bbox_of(band))]
+        return anims
     raise ValueError(f"template inconnu: {name}")
 
 
@@ -373,7 +476,7 @@ def main():
     only = sys.argv[1:] or None
     templates = {n: load_template(n) for n in
                  ("boxer", "girl", "punk", "mvadv", "mvninja", "queen", "queenK",
-                  "skeleton", "demon", "soldier", "ninjasw", "komato", "devast")}
+                  "skeleton", "demon", "soldier", "ninjasw", "komato", "devast", "mari", "melee", "knight", "angry", "mvfem")}
     for n, a in templates.items():
         print(f"template {n}: " + ", ".join(f"{k}={len(v)}" for k, v in sorted(a.items())))
     todo_chars = CHARS if not only else {k: v for k, v in CHARS.items() if k in only}

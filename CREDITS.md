@@ -23,6 +23,9 @@ Licence détaillée et preuves par pack : `art/free_assets/more_packs/REPORT.md`
 - **City Parallax pixel art** (4 couches 240x135) : CC0. https://opengameart.org/content/city-parallax-pixel-art
 - **Queen stage_bg / stage_fg** : pack Beat em Up ci-dessus (CC0).
 - **Dojo Stage** (plat 480x270), **Mountain Dusk version B** (6 couches), **SpritePilot Backgrounds** (6 scènes en couches parallaxe) : CC0 — YPalmer, Luis Zuno (ansimuz), SpritePilot.
+- **Hormelz Melee Character** (arts martiaux complets, grille 126x132 prouvée), **8 Directional Girl / Mari** (Styloo, vrai kick mesuré), **Iron Knight bleu désarmé** (8/8 animations) : CC0 via itch.io (Hormelz / Styloo).
+- **Angry Guy** (PNG individuels nommés, ~100 px) : Nemezes, CC0 — https://opengameart.org/content/angry-guy
+- **MV Platformer Female** (6 tenues, même gabarit que MV Male) : MoikMellah, CC0.
 - **71 monsters animations** (Hensji801, CC0) : 3 monstres retenus en réserve locale (Frostbuck, Mechamane, Chamelord), non intégrés au roster (cycles sans animations de combat étiquetées).
 - Décors procéduraux (ciel/city/dojo/peinture canvas) : générés par le code du projet (`src/render/stage.ts`).
 
