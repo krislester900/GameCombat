@@ -1,5 +1,5 @@
 import './style.css';
-import { InputState, bindKeyboard, type Btn } from './core/input';
+import { BTNS, InputState, bindKeyboard, type Btn } from './core/input';
 import { Sfx } from './core/audio';
 import { Sim, GROUND, STAGE_W } from './game/sim';
 import { Ai } from './game/ai';
@@ -126,7 +126,14 @@ let prevPhase: Sim['phase'] = 'intro';
 function tick(): void {
   const f = sim.frame;
   input1.update(f);
-  ai.think(sim, sim.p2, sim.p1, input2);
+  if (training) {
+    input2.held.left = input2.held.right = input2.held.up = input2.held.down = false;
+    for (const b of BTNS) input2.held[b] = false;
+    input2.assistCall = false;
+    if (sim.p2.hp > 0 && sim.p2.hp < 2500) sim.p2.hp = sim.p2.hpMax;
+  } else {
+    ai.think(sim, sim.p2, sim.p1, input2);
+  }
   input2.update(f);
   sim.step(input1, input2);
   if (prevPhase !== 'fight' && sim.phase === 'fight') {
@@ -200,6 +207,7 @@ function playSfx(ev: FxEvent): void {
   }
 }
 
+let training = false;
 let debug = false;
 
 function render(now: number): void {
@@ -433,6 +441,15 @@ function rematch(): void {
 }
 
 startBtn.addEventListener('click', () => {
+  overlayAction();
+});
+
+const trainBtn = document.getElementById('trainBtn') as HTMLButtonElement;
+trainBtn.addEventListener('click', () => {
+  training = !training;
+  trainBtn.textContent = training ? 'ENTRAÎNEMENT : ON' : 'ENTRAÎNEMENT : OFF';
+  sfx.ensure();
+  sfx.ui();
   overlayAction();
 });
 

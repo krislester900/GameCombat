@@ -192,7 +192,8 @@ body {
   color: rgba(200, 235, 255, 0.62);
 }
 
-#startBtn {
+#startBtn,
+.bigbtn {
   margin-top: 0.8rem;
   padding: 0.9rem 1.8rem;
   font: inherit;
@@ -207,8 +208,16 @@ body {
   cursor: pointer;
 }
 
-#startBtn:active {
+#startBtn:active,
+.bigbtn:active {
   transform: translateY(1px) scale(0.99);
+}
+
+#trainBtn {
+  background: rgba(10, 20, 40, 0.55);
+  color: #9fe8ff;
+  border: 1.5px solid rgba(120, 220, 255, 0.6);
+  box-shadow: none;
 }
 
 .hint {
